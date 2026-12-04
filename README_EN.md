@@ -134,7 +134,7 @@ All outputs are created in the **`release/`** directory.
 
 ## 🔏 Security Warnings During Installation
 
-The installers are not signed with a paid certificate, so the OS shows a warning. Check that you downloaded the file from [GitHub Releases](https://github.com/david80/rhwpsoft/releases) before you continue.
+The installers are not signed with a paid certificate, so the OS shows a warning. Check that you downloaded the file from [GitHub Releases](https://github.com/david80/rhwpstudio/releases) before you continue.
 
 ### 🍎 macOS ("Unidentified Developer" Bypass)
 Remove the quarantine attribute:

@@ -99,7 +99,7 @@
 ## 📁 프로젝트 구조 (Project Structure)
 
 ```
-rhwpsoft/
+rhwpstudio/
 ├── electron/                   # 데스크톱 애플리케이션 메인 프로세스
 │   ├── main.ts                # 윈도우 생성, 네이티브 시스템 메뉴, IPC 핸들러
 │   └── preload.ts             # 보안 IPC 브리지 (Window.electronAPI)
@@ -186,7 +186,7 @@ npm run dist:all
 
 ## 🔏 설치할 때 나오는 보안 경고
 
-설치 파일은 유료 코드 서명을 하지 않아 OS가 경고를 표시합니다. [GitHub 릴리즈](https://github.com/david80/rhwpsoft/releases)에서 받은 파일인지 확인한 뒤 진행해 주세요.
+설치 파일은 유료 코드 서명을 하지 않아 OS가 경고를 표시합니다. [GitHub 릴리즈](https://github.com/david80/rhwpstudio/releases)에서 받은 파일인지 확인한 뒤 진행해 주세요.
 
 ### 🍎 macOS ("확인되지 않은 개발자" 경고 해제)
 macOS 격리 속성(Quarantine)을 해제합니다:
