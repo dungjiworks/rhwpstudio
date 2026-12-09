@@ -91,7 +91,7 @@ export const messages: Record<Language, Translations> = {
   ko: {
     brand: {
       title: 'RHWP STUDIO',
-      engineBadge: 'v0.9.1 엔진',
+      engineBadge: 'v0.9.2 엔진',
       storyTitle: '로고와 이름의 뜻',
       studioName: 'RHWP STUDIO — 알을 품다',
       studioDesc:
@@ -180,7 +180,7 @@ export const messages: Record<Language, Translations> = {
   en: {
     brand: {
       title: 'RHWP STUDIO',
-      engineBadge: 'v0.9.1 Engine',
+      engineBadge: 'v0.9.2 Engine',
       storyTitle: 'What the logos mean',
       studioName: 'RHWP STUDIO — Holding the egg',
       studioDesc:

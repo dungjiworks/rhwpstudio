@@ -14,9 +14,9 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Version-1.0.6-blue.svg" alt="Version" />
+  <img src="https://img.shields.io/badge/Version-1.0.7-blue.svg" alt="Version" />
   <img src="https://img.shields.io/badge/Platform-Web%20%7C%20Electron%20(macOS%2C%20Windows)-brightgreen.svg" alt="Platform" />
-  <img src="https://img.shields.io/badge/Engine-rhwp%20v0.9.1%20WASM-orange.svg" alt="Engine" />
+  <img src="https://img.shields.io/badge/Engine-rhwp%20v0.9.2%20WASM-orange.svg" alt="Engine" />
   <img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License" />
 </p>
 

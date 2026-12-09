@@ -239,3 +239,27 @@
 - **확인**: 1.0.5 설치 파일과 실행 파일은 이 인증서로 서명되지 않았고(Authenticode 없음) 앱에도 들어 있지 않아, 제거해도 기능에 영향이 없음. macOS는 해당 없음.
 - **조치**: 키·인증서·생성 및 등록 스크립트를 삭제하고 `.gitignore`로 재발을 막음. 등록한 사용자를 위해 제거 스크립트와 공지를 추가. README 안내대로 직접 만든 인증서는 지문이 다르므로 이름으로도 찾아 제거.
 - **비고**: 제거 스크립트는 실제 Windows에서 실행해 확인하지 않음. 저장소 기록에서도 키와 PFX를 지워 2026-09-29 이후 커밋과 `v1.0.5` 태그의 해시가 바뀜.
+
+---
+
+### [PATCH-016] 업스트림 rhwp v0.9.2 동기화 및 엔진 수정 재적용 (앱 1.0.7)
+- **적용 일자**: 2026-12-09
+- **영향 범위**: `package.json`, `package-lock.json`, `public/rhwp_bg.wasm`, `public/studio/*`, `patches/rhwp-v0.9.2-floating-picture.patch`(이름 변경), `scripts/build-engine.sh`, `index.html`, `README*.md`, `src/i18n/locales.ts`
+- **업스트림 릴리즈**: [edwardkim/rhwp v0.9.2](https://github.com/edwardkim/rhwp/releases/tag/v0.9.2) (태그 `c5208776`, 호스팅 Studio 배포 커밋과 동일)
+- **주요 동기화 내역**:
+  1. **npm 패키지 업데이트**: `@rhwp/core@0.9.2`, `@rhwp/editor@0.9.2` 적용, 앱 버전 1.0.7. `@rhwp/editor`는 암호 저장 API만 추가되어 앱 셸 수정 없음.
+  2. **WASM 코어 교체**: npm과 호스팅 Studio의 공식 WASM이 동일(sha256 `a26dc0ea...`). `public/rhwp_bg.wasm`은 이 공식본.
+  3. **Studio 독립 번들 갱신**: `assets/index-BmNgbjFl.js`, `index-dOFLK4oN.css`, `canvaskit-renderer-8abWn0gA.js`, `import-worker-uY17j3Rb.js`, `form-action-worker-trWv7n8J.js` 등 교체. `error-*.js` 청크는 업스트림에서 없어짐. `canvaskit-SCAxUyCS.wasm`, `workbox-dcde9eb3.js`, 글꼴은 v0.9.1과 같음. 업스트림에서 `RHWPOldHangul`로 대체되어 아무 데서도 쓰지 않던 `fonts/SourceHanSerifK-OldHangul-subset.woff2` 삭제. 절대 경로(`/rhwp/`) 치환 규칙은 PATCH-007·008과 동일(`manifest.webmanifest`는 기존처럼 그대로 둠).
+  4. **번들 패치 재적용**: PATCH-001 v8(WasmBridge 클래스 `su`), PATCH-009(툴바 `data-cmd`, 업스트림 미수정), PATCH-010(`__rhwpHost`, 미저장 확인 함수 `kA`). 삽입 지점 9곳 모두 v0.9.1과 같은 코드로 남아 있었음.
+     - **재적용 방법 검증**: 같은 변환을 Wayback Machine에 보관된 v0.9.1 원본 `index-DJJqHHQc.js`에 적용하면 커밋된 1.0.6 번들과 엔진 파일명을 빼고 바이트까지 같음.
+- **[PATCH-013] 엔진 수정 재적용**:
+  - **업스트림 미수정 확인**: `sample2.hwp`가 저장소에 없어, 엔진 API로 같은 구조(문단 기준 '자리 차지' 표 + 같은 문단의 '글 앞으로', 문단 기준·위쪽 정렬 그림)의 문서를 만들어 확인. 0.9.1·0.9.2 공식 엔진 모두 그림 y=126.9로 같음(PATCH-001 v8 계산 168.7). 0.9.2의 `shape_item.inc.rs`에 #9396·#8435·#8735 변경이 들어왔으나 이 경우에는 해당하지 않음.
+  - **패치**: 변경 줄은 그대로이고 위치만 바뀜. crates.io `rhwp` 0.9.2(sha256 `4d50d41b...`), Rust 1.93.1, wasm-pack 0.15.0으로 빌드하며 JS 접착 코드가 공식 배포본과 같음을 확인. 결과 `rhwp_bg-62b36f02.wasm`. 빌드 컴퓨터 경로는 바이너리에 남지 않음.
+  - **빌드 재현성**: 패치 없이 같은 방법으로 빌드한 WASM은 공식본과 바이트까지 같지는 않으나(공식 CI는 `/home/runner/...` 소스 경로를 담음), 재현 문서·내장 샘플·업스트림 샘플 70개에서 공식 엔진과 결과가 모두 같음.
+  - **비교**: 업스트림 v0.9.2 샘플 350개(암호 문서 3개 제외), 내장 샘플 14개, 로컬 HWP/HWPX 문서 77개에서 공식 엔진과 쪽별 SVG·인쇄 SVG·개체 배치(`getPageControlLayout`)가 모두 같음(약 7,550쪽. 763쪽 문서는 앞 400쪽, 성능 시험용 `issue2063_huge_cellbreak_table.hwp`는 앞 15쪽만 비교). 달라지는 것은 위 재현 문서뿐.
+- **실행 확인**:
+  - **브라우저(headless Chrome, 외부 네트워크 없이 Studio만)**: 재현 문서에서 수정 엔진 y=164.9 → v8 보정 168.7, Canvas2D 화면에서 그림이 y=169에 그려짐. `getPageLayerTree`·`getPageOverlayImages`·`getPageFlowImageOps`·SVG 경로 오류 없음. 번들 안의 상대 경로로 모든 자원이 로드되고 실패한 요청 없음.
+  - **데스크톱 앱(Electron 35, 개발 서버)**: 시작 화면의 샘플 열기, 파일 끌어 놓기로 문서 열기, 머리글·상태 표시줄의 v0.9.2 표시 확인. 재현 문서의 그림이 화면 y≈169에 표시됨.
+- **비고**:
+  - 만든 재현 문서에서는 수정 엔진(164.9)과 v8 계산(168.7)이 표의 바깥 위 여백(283 HWPUNIT = 3.8px)만큼 다르고, 3px를 넘으므로 v8 보정이 적용됨. 0.9.1 수정 빌드도 같은 값(164.9)이라 이번 동기화로 바뀐 것은 아님. `sample2.hwp`에서는 둘이 0.1px 안에서 일치했으므로, 한글에서 저장한 문서로 어느 쪽이 맞는지 확인이 필요함.
+  - 문서를 열 때 '로컬 글꼴 감지' 대화상자와 jsDelivr 웹 글꼴(함초롬 등) 요청은 v0.9.1 번들에도 있던 업스트림 동작임.

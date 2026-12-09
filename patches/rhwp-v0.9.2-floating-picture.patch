@@ -1,8 +1,8 @@
 --- a/src/renderer/layout/shape_item.inc.rs
 +++ b/src/renderer/layout/shape_item.inc.rs
-@@ -255,6 +255,43 @@
-                                     self.dpi,
-                                 )
+@@ -301,6 +301,43 @@
+                                     .map(|hu| hwpunit_to_px(hu, self.dpi))
+                                 })
                                  .unwrap_or(0.0);
 +                            let overlays_text = matches!(
 +                                pic.common.text_wrap,
@@ -44,7 +44,7 @@
                              let saved_y_offset = y_offset;
                              // [Task #1079] 파일 vpos 가 이미 그림 공간을 반영(그림 para 줄 앞
                              // gap ≥ 그림 높이)하면 그림 높이 추가 진행 생략(typeset pushdown
-@@ -264,8 +301,12 @@
+@@ -310,8 +347,12 @@
                              // gap 은 이미 소비된 공간이라, 그림을 gap 안(base 위)으로
                              // 올리면 커진 표 하단에 겹친다(셀 Enter 재현: 그림이
                              // 표 하단 위에 그려짐).

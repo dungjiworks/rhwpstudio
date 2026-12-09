@@ -4,8 +4,8 @@
 # 사용: scripts/build-engine.sh [작업 폴더]   (작업 폴더에 3GB 정도 필요)
 set -euo pipefail
 
-VERSION="0.9.1"
-CRATE_SHA256="d97b7c0c1c602dd5cf25907c3dd2db753c78c381cecb129f26b828e349e4a5d0"
+VERSION="0.9.2"
+CRATE_SHA256="4d50d41b7c2c8efb2c37baed8ae5ff453b3a94a3f0860de2b8e011b6bec3f348"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 PATCH="$ROOT/patches/rhwp-v$VERSION-floating-picture.patch"
 WORK="${1:-$(mktemp -d)}"
