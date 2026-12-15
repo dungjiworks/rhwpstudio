@@ -2,7 +2,7 @@
 // 릴리즈 파일 이름에 버전이 들어가므로(예: RHWP.STUDIO-1.0.6-arm64.dmg) 이름 대신 패턴으로 찾는다.
 // API를 못 쓰면 HTML에 적힌 릴리즈 페이지 링크가 그대로 남는다.
 (() => {
-  const REPO = 'david80/rhwpstudio';
+  const REPO = 'dungjiworks/rhwpstudio';
 
   const MATCHERS = {
     'mac-arm64': (name) => /arm64\.dmg$/i.test(name),
