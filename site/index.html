@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RHWP STUDIO — 내 컴퓨터에서 여는 한글 문서 프로그램</title>
+  <meta name="description" content="한컴오피스 없이 HWP, HWPX 문서를 열어 보고 고치는 무료 오픈소스 프로그램입니다. 문서는 내 컴퓨터 밖으로 나가지 않습니다. macOS, Windows용.">
+  <meta name="theme-color" content="#FBF6EA">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://david80.github.io/rhwpstudio/">
+  <meta property="og:title" content="RHWP STUDIO — 모두의 한글을 내 컴퓨터에 품다">
+  <meta property="og:description" content="한컴오피스 없이 HWP, HWPX 문서를 열어 보고 고치는 무료 오픈소스 프로그램. macOS, Windows용.">
+  <meta property="og:image" content="https://david80.github.io/rhwpstudio/assets/screenshots/studio-editor.webp">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/studio-logo.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon-32.png">
+
+  <link rel="preload" href="assets/fonts/GowunBatang-Bold.subset.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script src="site.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="RHWP STUDIO 처음으로">
+        <img src="assets/studio-logo.svg" alt="" width="40" height="40">
+        <span>RHWP STUDIO</span>
+      </a>
+      <a class="header-link" href="https://github.com/david80/rhwpstudio">
+        <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        GitHub
+      </a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-top">
+          <h1>
+            <span class="visually-hidden">모두의 한글을 내 컴퓨터에 품다</span>
+            <span class="manuscript" aria-hidden="true">
+              <span class="manuscript-row">
+                <span style="--i:0">모</span><span style="--i:1">두</span><span style="--i:2">의</span><span></span><span style="--i:3">한</span><span style="--i:4">글</span><span style="--i:5">을</span><span></span><span></span>
+              </span>
+              <span class="manuscript-row">
+                <span style="--i:6">내</span><span></span><span style="--i:7">컴</span><span style="--i:8">퓨</span><span style="--i:9">터</span><span style="--i:10">에</span><span></span><span style="--i:11">품</span><span style="--i:12">다</span>
+              </span>
+            </span>
+          </h1>
+
+          <p class="summary">
+            한컴오피스 없이 HWP, HWPX 문서를 열어 보고 고치는 무료 프로그램입니다.
+            문서는 인터넷으로 나가지 않고 내 컴퓨터 안에서만 다룹니다.
+          </p>
+        </div>
+
+        <div class="hero-main">
+          <section class="download" id="download" aria-labelledby="download-title">
+            <div class="download-head">
+              <h2 id="download-title">내려받기</h2>
+              <p class="release-status" data-release-status aria-live="polite">최신 버전을 확인하고 있습니다.</p>
+            </div>
+
+            <p class="mobile-note" data-mobile-note hidden>RHWP STUDIO는 macOS와 Windows용 프로그램입니다. 컴퓨터에서 이 페이지를 열어 내려받으세요.</p>
+
+            <div class="platforms">
+              <div class="platform" data-os="mac">
+                <h3>macOS <span class="this-device" hidden>이 컴퓨터</span></h3>
+                <a class="asset" data-asset="mac-arm64" href="https://github.com/david80/rhwpstudio/releases/latest">
+                  <span class="asset-name">Apple Silicon <small>M1 이후 Mac</small></span>
+                  <span class="asset-meta" data-asset-meta>.dmg</span>
+                  <svg class="asset-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="asset" data-asset="mac-x64" href="https://github.com/david80/rhwpstudio/releases/latest">
+                  <span class="asset-name">Intel <small>2020년 이전 Mac</small></span>
+                  <span class="asset-meta" data-asset-meta>.dmg</span>
+                  <svg class="asset-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+
+              <div class="platform" data-os="win">
+                <h3>Windows <span class="this-device" hidden>이 컴퓨터</span></h3>
+                <a class="asset" data-asset="win-setup" href="https://github.com/david80/rhwpstudio/releases/latest">
+                  <span class="asset-name">설치 프로그램 <small>시작 메뉴와 바탕화면에 바로 가기</small></span>
+                  <span class="asset-meta" data-asset-meta>.exe</span>
+                  <svg class="asset-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <a class="asset" data-asset="win-portable" href="https://github.com/david80/rhwpstudio/releases/latest">
+                  <span class="asset-name">포터블 <small>설치 없이 바로 실행</small></span>
+                  <span class="asset-meta" data-asset-meta>.exe</span>
+                  <svg class="asset-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+              </div>
+            </div>
+
+            <p class="download-foot">
+              설치할 때 경고 창이 뜨면 <a href="#install-help">여는 방법</a>을 확인하세요.
+              지난 버전은 <a href="https://github.com/david80/rhwpstudio/releases">GitHub 릴리즈</a>에 있습니다.
+            </p>
+          </section>
+
+          <figure class="hero-shot">
+            <div class="shot">
+              <img src="assets/screenshots/studio-editor.webp" width="1200" height="780"
+                   alt="RHWP STUDIO 편집기 모드에서 통합재정통계 표가 들어 있는 HWP 문서를 연 화면">
+            </div>
+            <figcaption>편집기 모드에서 HWP 문서를 연 화면</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="facts" aria-labelledby="facts-title">
+        <h2 id="facts-title">이런 프로그램입니다</h2>
+        <dl>
+          <div>
+            <dt>내 컴퓨터 안에서만 다룹니다</dt>
+            <dd>문서를 서버로 보내지 않습니다. 인터넷이 끊긴 곳에서도 열립니다.</dd>
+          </div>
+          <div>
+            <dt>HWP, HWPX, HML을 열고 저장합니다</dt>
+            <dd>고친 문서를 원래 형식으로 저장하고, 인쇄하거나 PDF로 저장할 수 있습니다.</dd>
+          </div>
+          <div>
+            <dt>읽기와 편집을 오갑니다</dt>
+            <dd>읽기만 할 때는 뷰어 모드, 고칠 때는 편집기 모드를 씁니다. Cmd+M(Windows는 Ctrl+M)으로 바꿉니다.</dd>
+          </div>
+          <div>
+            <dt>무료 오픈소스입니다</dt>
+            <dd>MIT 라이선스로 코드를 공개합니다. 누구나 고치고 다시 배포할 수 있습니다.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="install-help" id="install-help" aria-labelledby="install-help-title">
+        <h2 id="install-help-title">설치할 때 경고 창이 뜨면</h2>
+        <p class="section-lead">
+          RHWP STUDIO는 유료 코드 서명을 하지 않아서 운영체제가 경고 창을 띄웁니다.
+          이 페이지나 GitHub 릴리즈에서 받은 파일이 맞다면 아래처럼 열 수 있습니다.
+        </p>
+
+        <div class="help-grid">
+          <div class="help">
+            <h3>macOS</h3>
+            <p>“손상되었기 때문에 열 수 없습니다” 또는 “확인되지 않은 개발자” 창이 뜨는 경우입니다.</p>
+            <ol>
+              <li>RHWP STUDIO를 응용 프로그램 폴더로 옮깁니다.</li>
+              <li>터미널을 열고 아래 명령을 붙여 넣어 실행합니다.</li>
+              <li>RHWP STUDIO를 다시 엽니다.</li>
+            </ol>
+            <div class="command">
+              <code id="cmd-xattr">xattr -cr "/Applications/RHWP STUDIO.app"</code>
+              <button type="button" data-copy="cmd-xattr">복사</button>
+            </div>
+          </div>
+
+          <div class="help">
+            <h3>Windows</h3>
+            <p>“Windows의 PC 보호” 창이 뜨는 경우입니다.</p>
+            <ol>
+              <li>창 안의 <strong>추가 정보</strong>를 누릅니다.</li>
+              <li>아래에 나타나는 <strong>실행</strong> 버튼을 누릅니다.</li>
+            </ol>
+            <p class="help-note">인증서를 따로 등록할 필요는 없습니다. 1.0.5 이하에서 인증서 등록 파일(install-cert-windows.bat)을 실행했다면 <a href="https://github.com/david80/rhwpstudio/blob/main/scripts/remove-cert-windows.bat">인증서 제거 파일</a>을 관리자 권한으로 실행해 지워 주세요.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <div class="page footer-inner">
+      <div class="credit">
+        <img src="assets/rhwp-logo.png" alt="rhwp 로고" width="44" height="44">
+        <p>
+          RHWP STUDIO는 <a href="https://github.com/edwardkim/rhwp">rhwp</a> 엔진을 바탕으로 만들었습니다.
+          한글 문서 엔진을 공개해 주신 rhwp 개발자분께 감사드립니다.
+        </p>
+      </div>
+      <ul class="footer-links">
+        <li><a href="https://github.com/david80/rhwpstudio">RHWP STUDIO GitHub</a></li>
+        <li><a href="https://github.com/edwardkim/rhwp">rhwp GitHub</a></li>
+        <li><a href="https://github.com/david80/rhwpstudio/blob/main/LICENSE">MIT 라이선스</a></li>
+        <li><a href="assets/fonts/GowunBatang-OFL.txt">고운바탕 글꼴 라이선스</a></li>
+      </ul>
+      <p class="legal">
+        “한글”, “한컴”, “HWP”, “HWPX”는 주식회사 한글과컴퓨터의 등록 상표입니다.
+        RHWP STUDIO는 한글과컴퓨터와 제휴, 후원, 승인 관계가 없는 독립 오픈소스 소프트웨어입니다.
+        © 2026 davidlee
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
